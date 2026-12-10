@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: friends-auction-online
+    runtime: node
+    plan: free
+    buildCommand: mkdir -p game && tar -xzf game-source.tar.gz -C game && cd game && npm ci --include=dev && npm run build
+    startCommand: cd game && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.16.0"
+      - key: REQUIRE_DATABASE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
